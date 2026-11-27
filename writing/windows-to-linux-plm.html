@@ -5,14 +5,14 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0D1821">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What moving PLM servers from Windows to Linux actually changed | Uğur Akoğlu</title>
+<title>The effect of moving PLM servers from Windows to Linux on performance and cost | Uğur Akoğlu</title>
 <meta name="description" content="Findings from my M.Sc. thesis on moving a 500-user 3DEXPERIENCE platform's application layer from Windows to Linux: speed, database load and licence cost.">
 <link rel="canonical" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="en" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="tr" href="https://ugurakoglu.com/tr/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="x-default" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="What moving PLM servers from Windows to Linux actually changed">
+<meta property="og:title" content="The effect of moving PLM servers from Windows to Linux on performance and cost">
 <meta property="og:description" content="Findings from my M.Sc. thesis on moving a 500-user 3DEXPERIENCE platform's application layer from Windows to Linux: speed, database load and licence cost.">
 <meta property="og:image" content="https://ugurakoglu.com/og-windows-to-linux-plm.png">
 <meta property="og:image:width" content="1200">
@@ -57,7 +57,7 @@ location.replace('/tr'+(p==='/'?'/':p)+location.search+location.hash);
 <header><div class="bar"><a class="brand" href="../">UĞUR AKOĞLU</a><a class="back" href="../#writing">&larr; All writing</a><a class="back" href="../tr/writing/windows-to-linux-plm.html" hreflang="tr" lang="tr" onclick="try{localStorage.setItem('lang','tr')}catch(e){}">TR</a></div></header>
 <main>
 <p class="meta">September 2025</p>
-<h1>What moving PLM servers from Windows to Linux actually changed</h1>
+<h1>The effect of moving PLM servers from Windows to Linux on performance and cost</h1>
 <p>My M.Sc. thesis at Ege University asked a practical question: if a PLM platform's application and document servers move from Windows to Linux, and the database stays where it is, what does that change for the people using it? The case was a 500-user 3DEXPERIENCE environment moving from R2021x on Windows to R2024x on Linux.</p>
 <h2>Why this question</h2>
 <p>PLM platforms have traditionally been built on Windows servers. That choice brings licence cost, a heavier maintenance load and security questions, but moving away from it is risky because every PLM product has its own platform dependencies. The thesis walks through those dependencies first, then through migration models, tools, risks and cost, before testing the result on a live system.</p>
