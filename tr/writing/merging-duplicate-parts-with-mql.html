@@ -52,7 +52,7 @@ footer{border-top:1px solid #33485A}
 <h1>PLM birleşmesinden kalan 1.600 mükerrer parçayı matris hesabıyla gidermek</h1>
 <p>İki ayrı PLM sistemi tek bir sistemde birleştirildiğinde, her ikisinde de bulunan standart parçalar (somunlar, cıvatalar, vidalar, kelepçeler, kablolar) yeni sisteme aynı başlıklarla iki kez geldi. Yaklaşık 1.600 parça mükerrer oldu. Mükerrerlerin yarısı bir ürün ailesi, yarısı diğeri tarafından kullanılıyordu.</p>
 <h2>Elle yapmak neden işe yaramadı</h2>
-<p>Bu parçaları kullanan montajlar zaten yayınlanmıştı, bu yüzden tasarımcılar bunları düzenleyemiyordu. Yönetici yetkisine sahip PLM ekibinin yapması gerekiyordu. Elle yöntem, her ana montajı 3DEXPERIENCE'ta açıp mükerreri, konumunu koruyarak tuttuğumuz parçayla değiştirmek ve mükerrer hiçbir yerde kullanılmaz hale gelene kadar bunu sürdürüp sonra silmekti. Bazı parçaların 10 ya da 20, bazılarının yüzlerce ana montajı vardı. Yaklaşık iki ay sonra bu yolun bu hacme ölçeklenmeyeceği anlaşıldı.</p>
+<p>Bu parçaları kullanan montajlar zaten yayınlanmıştı, bu yüzden tasarımcılar bunları düzenleyemiyordu. Yönetici yetkisine sahip PLM ekibinin yapması gerekiyordu. Elle yapılacak iş, her ana montajı 3DEXPERIENCE'ta açıp mükerreri, konumunu koruyarak tuttuğumuz parçayla değiştirmek ve mükerrer hiçbir yerde kullanılmayana kadar bunu tekrarlayıp sonra silmekti. Bazı parçaların 10 ya da 20, bazılarının yüzlerce ana montajı vardı. Yaklaşık iki ay sonra bu yolun bu hacme yetişmeyeceği anlaşıldı.</p>
 <h2>Yaklaşım</h2>
 <p>Bir parçanın montajdaki konumu aslında bir koordinat dönüşümüdür. Parçanın bir ana montajdaki yerini iki şey belirler: parçanın kendi orijinine göre konumu ve o instance'ın ana montajdaki yerleşim matrisi. İki mükerrerin aynı orijine sahip olması garanti değildi; bu yüzden basit bir değiştirme parçayı kaydırırdı.</p>
 <p>Çözüm, her çift için ofseti bir kez ölçüp sonra her yere uygulamaktır:</p>
@@ -71,7 +71,7 @@ footer{border-top:1px solid #33485A}
 <li>Her adımı doğrulanabilir ve tekrarlanabilir kılmak; böylece beklenmedik bir durum geri alınabilir.</li>
 <li>Yayınlanmış veriyi kullanıcılar için salt okunur kabul etmek ve yönetici ekibine bunu düzeltmek için dokümante edilmiş bir yöntem vermek.</li>
 </ul>
-<p>Matris doğrulamasının, yalnızca rastgele oluşturulmuş verilerle çalışan küçük ve çalıştırılabilir bir sürümü <a href="https://github.com/uurakoglu/plm-instance-offset" target="_blank" rel="noopener">GitHub</a>'da.</p>
+<p>Matris kontrolünün, yalnızca sentetik veriyle çalışan küçük bir sürümü <a href="https://github.com/uurakoglu/plm-instance-offset" target="_blank" rel="noopener">GitHub</a>'da.</p>
 <p>Benzer bir konu üzerinde mi çalışıyorsunuz? <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> adresine yazabilir ya da <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>'den ulaşabilirsiniz.</p>
 <p class="note">Uğur Akoğlu, PLM Çözümleri Mühendisi tarafından yazıldı. Bunlar kendi görüş ve notlarımdır; işverenimin açıklamaları değildir.</p>
 </main>
