@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D1821">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What moving PLM servers from Windows to Linux actually changed | Uğur Akoğlu</title>
 <meta name="description" content="Findings from my M.Sc. thesis on moving a 500-user 3DEXPERIENCE platform's application layer from Windows to Linux: speed, database load and licence cost.">
@@ -21,24 +23,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-body{margin:0;background:#F2F4F3;color:#10202B;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:18px;line-height:1.7}
-a{color:#1746C7}a:hover{color:#0E2F8A}
-a:focus-visible{outline:2px solid #1746C7;outline-offset:3px}
-header{border-bottom:1px solid #10202B}
+body{margin:0;background:#0D1821;color:#E8EEF1;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:18px;line-height:1.7}
+a{color:#7FA6FF}a:hover{color:#B4CBFF}
+a:focus-visible{outline:2px solid #7FA6FF;outline-offset:3px}
+header{border-bottom:1px solid #33485A}
 .bar{max-width:1120px;margin:0 auto;padding:18px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
-.brand{font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;letter-spacing:.02em;color:#10202B;text-decoration:none}
-.back{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#10202B;padding:10px 0}
+.brand{font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;letter-spacing:.02em;color:#E8EEF1;text-decoration:none}
+.back{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#E8EEF1;padding:10px 0}
 main{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(16px,4vw,40px) 64px}
-.meta{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#55636D;margin:0 0 12px}
+.meta{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#9DAFBB;margin:0 0 12px}
 h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 28px}
 h2{font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;line-height:1.25;margin:40px 0 8px}
-p,li{color:#33434E}
+p,li{color:#C2CFD7}
 p{margin:0 0 18px}
 ul{margin:0 0 18px;padding-left:22px}
 li{margin-bottom:6px}
-.eq{font-family:'IBM Plex Mono',monospace;font-size:16px;background:#FAFBFA;border:1px solid #C5CCCA;padding:14px 18px;margin:0 0 18px;overflow-x:auto;color:#10202B}
-.note{font-size:15px;color:#55636D;border-top:1px solid #C5CCCA;padding-top:16px;margin-top:40px}
-footer{border-top:1px solid #10202B}
+.eq{font-family:'IBM Plex Mono',monospace;font-size:16px;background:#13222D;border:1px solid #2A3D4B;padding:14px 18px;margin:0 0 18px;overflow-x:auto;color:#E8EEF1}
+.note{font-size:15px;color:#9DAFBB;border-top:1px solid #2A3D4B;padding-top:16px;margin-top:40px}
+footer{border-top:1px solid #33485A}
 </style>
 <script>
 /* Turkish-language browsers land on the Turkish page; choosing EN or TR in the header remembers the choice. */
