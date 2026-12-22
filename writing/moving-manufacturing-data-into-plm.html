@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#161513">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moving manufacturing data out of Excel and into the PLM system | Uğur Akoğlu</title>
-<meta name="description" content="What changed when a plant moved production-side data from Excel files into DELMIA inside its PLM platform, with an automatic hand-off to SAP, and what it took to bring people along.">
+<meta name="description" content="How manufacturing data was moved from Excel files to DELMIA on the PLM platform, with change tracking and automatic transfer to SAP.">
 <link rel="canonical" href="https://ugurakoglu.com/writing/moving-manufacturing-data-into-plm.html">
 <link rel="alternate" hreflang="en" href="https://ugurakoglu.com/writing/moving-manufacturing-data-into-plm.html">
 <link rel="alternate" hreflang="tr" href="https://ugurakoglu.com/tr/writing/moving-manufacturing-data-into-plm.html">
 <link rel="alternate" hreflang="x-default" href="https://ugurakoglu.com/writing/moving-manufacturing-data-into-plm.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Moving manufacturing data out of Excel and into the PLM system">
-<meta property="og:description" content="What changed when a plant moved production-side data from Excel files into DELMIA inside its PLM platform, with an automatic hand-off to SAP, and what it took to bring people along.">
+<meta property="og:description" content="How manufacturing data was moved from Excel files to DELMIA on the PLM platform, with change tracking and automatic transfer to SAP.">
 <meta property="og:image" content="https://ugurakoglu.com/og-moving-manufacturing-data-into-plm.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -58,22 +58,21 @@ location.replace('/tr'+(p==='/'?'/':p)+location.search+location.hash);
 <main>
 <p class="meta">May 2024</p>
 <h1>Moving manufacturing data out of Excel and into the PLM system</h1>
-<p>For a long time, our PLM process ended when the design was released. Everything after that, the manufacturing side of the data, was handled in Excel files. Between January 2023 and spring 2024 we brought that part into the same PLM platform the engineers already used, using the DELMIA module.</p>
-<h2>How it worked before</h2>
-<p>Design, analysis, configuration and project engineers already worked inside PLM. Once a design was done, production data moved into Excel. Excel is flexible, since anyone can edit anything at any time, but it does not record who changed what or when. When a changed file had already flowed into SAP, the change stayed there with no record of where it came from.</p>
-<h2>How it works now</h2>
+<p>Until 2023 our PLM process ended when the design was completed, and manufacturing data was managed in Excel files. Between January 2023 and spring 2024 we moved this data to DELMIA, on the PLM platform that the engineering teams already used.</p>
+<h2>Previous process</h2>
+<p>Design, analysis, configuration and project engineers worked in PLM. Once a design was completed, production data was maintained in Excel, where changes were not recorded by user and date. If a modified file had already been transferred to SAP, the source of the change could not be traced.</p>
+<h2>Current process</h2>
 <ul>
-<li><strong>Traceability and permissions.</strong> Every change is recorded and every person has a defined role.</li>
-<li><strong>One live version for everyone.</strong> People see the latest data and its history, and the production side can see design data as it changes.</li>
-<li><strong>Automatic hand-off to SAP.</strong> Data leaves PLM through an integration instead of being retyped or copied. PLM and SAP always show the same data.</li>
-<li><strong>Excel is now only a report.</strong> It remains in the tracking reports inside PLM, but nobody manages data in it any more.</li>
+<li>Changes are recorded in PLM, and access rights are defined by role.</li>
+<li>All teams work on the current version and can see its history. Production can also follow design changes.</li>
+<li>Data is transferred from PLM to SAP through an integration, without manual entry.</li>
+<li>Excel is used only for tracking reports generated from PLM.</li>
 </ul>
-<h2>Changing released data on purpose</h2>
-<p>The new discipline is that released data cannot just be edited. If a change is needed, there are two legitimate routes: a normal revision, which is the right way, or a request through our ticketing system. That request goes through management approval and then to the Engineering IT team, which holds the PLM administrator rights. We make the change and also notify the relevant SAP owners, so both systems stay in step.</p>
-<h2>Bringing people along</h2>
-<p>The technical side was well defined. Most of the effort went into training and communication, because moving from Excel to PLM means giving up the freedom to change anything at any moment for a system where everything is tracked and permissions are explicit. Explaining that, and what people get in return, was the main work.</p>
-
-<p>Working on something similar? Write to <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> or find me on <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>.</p>
+<h2>Change requests</h2>
+<p>Changes are normally made through a new revision. When a direct correction is needed, a request is opened in the ticketing system. After management approval, the Engineering IT team makes the correction with administrator rights and informs the SAP owners, so that the two systems remain consistent.</p>
+<h2>Training and transition</h2>
+<p>Training and communication took more time than the technical work. In Excel, users could change any data at any time. In PLM, their changes are recorded and limited by access rights. Much of the training was spent explaining the reasons for these rules and their benefits for the users.</p>
+<p>For questions, write to <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> or find me on <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>.</p>
 <p class="note">Written by Uğur Akoğlu, PLM Solutions Engineer. These are my own views and notes, not statements by my employer.</p>
 </main>
 </body>

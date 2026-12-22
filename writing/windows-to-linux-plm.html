@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#161513">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What a PLM upgrade and a move from Windows to Linux changed in performance and cost | Uğur Akoğlu</title>
-<meta name="description" content="Findings from my M.Sc. thesis on upgrading a 500-user 3DEXPERIENCE platform and moving its application layer from Windows to Linux: speed, database load and licence cost.">
+<meta name="description" content="Results of my M.Sc. thesis on upgrading a 500-user 3DEXPERIENCE platform and moving its application layer from Windows to Linux: response times, database load and licence cost.">
 <link rel="canonical" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="en" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="tr" href="https://ugurakoglu.com/tr/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="x-default" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What a PLM upgrade and a move from Windows to Linux changed in performance and cost">
-<meta property="og:description" content="Findings from my M.Sc. thesis on upgrading a 500-user 3DEXPERIENCE platform and moving its application layer from Windows to Linux: speed, database load and licence cost.">
+<meta property="og:description" content="Results of my M.Sc. thesis on upgrading a 500-user 3DEXPERIENCE platform and moving its application layer from Windows to Linux: response times, database load and licence cost.">
 <meta property="og:image" content="https://ugurakoglu.com/og-windows-to-linux-plm.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -58,24 +58,24 @@ location.replace('/tr'+(p==='/'?'/':p)+location.search+location.hash);
 <main>
 <p class="meta">September 2025</p>
 <h1>What a PLM upgrade and a move from Windows to Linux changed in performance and cost</h1>
-<p>My M.Sc. thesis at Ege University asked a practical question: if a PLM platform's application and document servers move from Windows to Linux, and the database stays where it is, what does that change for the people using it? The case was a 500-user 3DEXPERIENCE environment moving from R2021x on Windows to R2024x on Linux.</p>
-<h2>Why this question</h2>
-<p>PLM platforms have traditionally been built on Windows servers. That choice brings licence cost, a heavier maintenance load and security questions, but moving away from it is risky because every PLM product has its own platform dependencies. The thesis walks through those dependencies first, then through migration models, tools, risks and cost, before testing the result on a live system.</p>
-<h2>What I measured</h2>
-<p>All measurements were taken in the busiest weekday window, with the same hardware and the database server left on Windows in both setups. The application layer changed in two ways at once, though: the software went from R2021x to R2024x and the operating system from Windows to Linux. The results below show the combined effect; the measurements don't separate how much came from each.</p>
+<p>My M.Sc. thesis at Ege University examined the effects of moving the application and document servers of a PLM platform from Windows to Linux while the database stayed on Windows. The case study was a 500-user 3DEXPERIENCE environment upgraded from R2021x on Windows to R2024x on Linux.</p>
+<h2>Background</h2>
+<p>PLM platforms have traditionally run on Windows servers, which brings licence costs, maintenance work and security concerns. Moving to another operating system carries risk because each PLM product has its own platform dependencies. The thesis reviews these dependencies, migration models, tools, risks and costs, and then evaluates the results on a live system.</p>
+<h2>Measurements</h2>
+<p>Measurements were taken during the busiest hours of the working week, on the same hardware and with the database server on Windows in both cases. The software version and the operating system changed together, so the results show their combined effect. The share of each was not measured separately.</p>
 <ul>
-<li><strong>Opening a reference vehicle assembly of about 10,000 items:</strong> an average of 1,050 seconds on R2021x on Windows, 540 seconds on R2024x on Linux.</li>
-<li><strong>Saving after a design change:</strong> 32 seconds before, 13 seconds after.</li>
-<li><strong>Creating and saving a new part:</strong> 18 seconds before, 7 seconds after.</li>
-<li><strong>Database load:</strong> waiting locks that used to reach the hundreds of thousands per minute dropped to single digits, and CPU saturation fell from 80-90% to 35-40%.</li>
+<li>Opening a reference vehicle assembly of about 10,000 items: 1,050 seconds on average on R2021x and Windows, 540 seconds on R2024x and Linux.</li>
+<li>Saving after a design change: 32 seconds before, 13 seconds after.</li>
+<li>Creating and saving a new part: 18 seconds before, 7 seconds after.</li>
+<li>Database load: waiting locks fell from hundreds of thousands per minute at peak to single digits, and CPU usage fell from 80-90% to 35-40%.</li>
 </ul>
-<h2>What it meant in cost</h2>
-<p>Windows Server licences went from nine machines to two, because only the database and licence servers stayed on Windows. A planned storage upgrade was no longer needed. The thesis puts the direct saving above USD 15,000 in the first twelve months.</p>
-<h2>What mattered besides the technology</h2>
-<p>The project worked partly because the reasons for the change were explained to management and users in plain terms, a small group of volunteers from different departments tested early and became key users in their own units, and training and support continued after go-live.</p>
-<h2>Read more</h2>
+<h2>Cost</h2>
+<p>The number of Windows Server licences fell from nine to two, because only the database and licence servers stayed on Windows. A planned storage upgrade was no longer needed. The thesis calculates a direct saving of more than USD 15,000 in the first twelve months.</p>
+<h2>Project management and training</h2>
+<p>The reasons for the change were explained to management and users in plain terms. A small group of volunteers from different departments tested the system early and became key users in their departments. Training and support continued after go-live. The thesis considers these factors important to the result.</p>
+<h2>Full text</h2>
 <p>The full thesis is available as a <a href="../Ugur_Akoglu_MSc_Thesis.pdf" target="_blank" rel="noopener">PDF (in Turkish)</a>, and the measurements are summarised in the thesis section of the <a href="../#thesis">home page</a>.</p>
-<p>Working on something similar? Write to <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> or find me on <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>.</p>
+<p>For questions, write to <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> or find me on <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>.</p>
 <p class="note">Written by Uğur Akoğlu, PLM Solutions Engineer. These are my own views and notes, not statements by my employer.</p>
 </main>
 </body>

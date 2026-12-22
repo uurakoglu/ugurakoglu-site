@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#161513">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PLM yükseltmesi ve Windows'tan Linux'a geçişin performansa ve maliyete etkisi | Uğur Akoğlu</title>
-<meta name="description" content="500 kullanıcılı bir 3DEXPERIENCE platformunu yükseltip uygulama katmanını Windows'tan Linux'a taşımayı inceleyen yüksek lisans tezimin bulguları: hız, veritabanı yükü ve lisans maliyeti.">
+<meta name="description" content="500 kullanıcılı 3DEXPERIENCE platformunun yükseltilmesi ve uygulama katmanının Windows'tan Linux'a taşınması üzerine yüksek lisans tezimin sonuçları: işlem süreleri, veritabanı yükü ve lisans maliyeti.">
 <link rel="canonical" href="https://ugurakoglu.com/tr/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="en" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="tr" href="https://ugurakoglu.com/tr/writing/windows-to-linux-plm.html">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://ugurakoglu.com/tr/writing/windows-to-linux-plm.html">
 <meta property="og:title" content="PLM yükseltmesi ve Windows'tan Linux'a geçişin performansa ve maliyete etkisi">
-<meta property="og:description" content="500 kullanıcılı bir 3DEXPERIENCE platformunu yükseltip uygulama katmanını Windows'tan Linux'a taşımayı inceleyen yüksek lisans tezimin bulguları: hız, veritabanı yükü ve lisans maliyeti.">
+<meta property="og:description" content="500 kullanıcılı 3DEXPERIENCE platformunun yükseltilmesi ve uygulama katmanının Windows'tan Linux'a taşınması üzerine yüksek lisans tezimin sonuçları: işlem süreleri, veritabanı yükü ve lisans maliyeti.">
 <meta property="og:image" content="https://ugurakoglu.com/og-windows-to-linux-plm.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -50,24 +50,24 @@ footer{border-top:1px solid #3C3934}
 <main>
 <p class="meta">Eylül 2025</p>
 <h1>PLM yükseltmesi ve Windows'tan Linux'a geçişin performansa ve maliyete etkisi</h1>
-<p>Ege Üniversitesi'ndeki yüksek lisans tezim pratik bir soru sordu: Bir PLM platformunun uygulama ve doküman sunucuları Windows'tan Linux'a taşınır, veritabanı ise olduğu yerde kalırsa, bu sistemi kullanan insanlar için ne değişir? Vaka, Windows üzerindeki R2021x sürümünden Linux üzerindeki R2024x sürümüne geçen 500 kullanıcılı bir 3DEXPERIENCE ortamıydı.</p>
-<h2>Neden bu soru</h2>
-<p>PLM platformları geleneksel olarak Windows sunucular üzerinde kurulur. Bu tercih lisans maliyeti, daha ağır bir bakım yükü ve güvenlik soruları getirir; ancak ondan uzaklaşmak risklidir, çünkü her PLM ürününün kendi platform bağımlılıkları vardır. Tez önce bu bağımlılıkları, ardından geçiş modellerini, araçları, riskleri ve maliyeti ele alıyor, sonra sonucu canlı bir sistem üzerinde sınıyor.</p>
-<h2>Ne ölçtüm</h2>
-<p>Tüm ölçümler haftanın en yoğun saat aralığında, aynı donanımla ve her iki kurulumda da veritabanı sunucusu Windows'ta bırakılarak alındı. Ancak uygulama katmanında iki şey aynı anda değişti: yazılım R2021x'ten R2024x'e, işletim sistemi Windows'tan Linux'a geçti. Aşağıdaki sonuçlar bu iki değişikliğin birleşik etkisini gösteriyor; ölçümler hangisinin ne kadar pay sahibi olduğunu ayırmıyor.</p>
+<p>Ege Üniversitesi'ndeki yüksek lisans tezimde, bir PLM platformunun uygulama ve doküman sunucularının Windows'tan Linux'a taşınmasının etkilerini inceledim. Veritabanı Windows üzerinde kaldı. Vaka çalışması, Windows üzerindeki R2021x'ten Linux üzerindeki R2024x'e geçen 500 kullanıcılı bir 3DEXPERIENCE ortamını kapsıyor.</p>
+<h2>Arka plan</h2>
+<p>PLM platformları çoğunlukla Windows sunucular üzerinde çalışıyor. Bu durum lisans maliyeti, bakım yükü ve güvenlik riskleri getiriyor. Başka bir işletim sistemine geçiş de risk taşıyor, çünkü her PLM ürününün kendi platform bağımlılıkları var. Tez bu bağımlılıkları, geçiş modellerini, araçları, riskleri ve maliyeti ele alıyor, ardından sonuçları canlı bir sistemde değerlendiriyor.</p>
+<h2>Ölçümler</h2>
+<p>Ölçümler hafta içi en yoğun saatlerde, aynı donanımla ve iki durumda da veritabanı Windows üzerindeyken yapıldı. Yazılım sürümü ve işletim sistemi birlikte değiştiği için sonuçlar ikisinin toplam etkisini gösteriyor. Etkiler ayrı ayrı ölçülmedi.</p>
 <ul>
-<li><strong>Yaklaşık 10.000 kalemlik referans araç montajını açma:</strong> Windows üzerindeki R2021x'te ortalama 1.050 saniye, Linux üzerindeki R2024x'te 540 saniye.</li>
-<li><strong>Tasarım değişikliğinden sonra kaydetme:</strong> önce 32 saniye, sonra 13 saniye.</li>
-<li><strong>Yeni parça oluşturup kaydetme:</strong> önce 18 saniye, sonra 7 saniye.</li>
-<li><strong>Veritabanı yükü:</strong> dakikada yüz binleri bulan bekleyen lock sayısı tek haneye düştü, CPU doygunluğu %80-90'dan %35-40'a indi.</li>
+<li>Yaklaşık 10.000 kalemlik referans araç montajını açma: Windows üzerindeki R2021x'te ortalama 1.050 saniye, Linux üzerindeki R2024x'te 540 saniye.</li>
+<li>Tasarım değişikliğinden sonra kaydetme: önce 32 saniye, sonra 13 saniye.</li>
+<li>Yeni parça oluşturup kaydetme: önce 18 saniye, sonra 7 saniye.</li>
+<li>Veritabanı yükü: dakikada yüz binlere ulaşan bekleyen lock sayısı tek haneye, CPU kullanımı %80-90'dan %35-40'a düştü.</li>
 </ul>
-<h2>Maliyete etkisi</h2>
-<p>Windows Server lisansları dokuz makineden ikiye indi, çünkü Windows'ta yalnızca veritabanı ve lisans sunucuları kaldı. Planlanan bir depolama yükseltmesi artık gerekmedi. Tez, ilk on iki ayda doğrudan tasarrufu 15.000 USD'nin üzerinde olarak veriyor.</p>
-<h2>Teknolojinin dışında neler önemliydi</h2>
-<p>Projenin işe yaramasında şunlar da etkili oldu: değişikliğin gerekçeleri yönetime ve kullanıcılara sade bir dille anlatıldı, farklı bölümlerden küçük bir gönüllü grup erkenden test etti ve kendi birimlerinde key user'a dönüştü, eğitim ve destek go-live sonrasında da sürdü.</p>
-<h2>Devamı</h2>
+<h2>Maliyet</h2>
+<p>Windows üzerinde yalnızca veritabanı ve lisans sunucuları kaldığı için Windows Server lisans sayısı dokuzdan ikiye indi. Planlanan depolama yükseltmesine gerek kalmadı. Tezde ilk on iki ay için hesaplanan doğrudan tasarruf 15.000 USD'nin üzerinde.</p>
+<h2>Proje yönetimi ve eğitim</h2>
+<p>Değişikliğin gerekçeleri yönetime ve kullanıcılara açık bir dille anlatıldı. Farklı bölümlerden küçük bir gönüllü grup sistemi erken test etti ve kendi bölümlerinde key user oldu. Eğitim ve destek canlıya geçişten sonra da sürdü. Tez bu unsurları sonuç açısından önemli buluyor.</p>
+<h2>Tezin tamamı</h2>
 <p>Tezin tamamına <a href="../../Ugur_Akoglu_MSc_Thesis.pdf" target="_blank" rel="noopener">PDF olarak</a> ulaşabilirsiniz; ölçümlerin özeti <a href="../#thesis">ana sayfadaki</a> tez bölümünde yer alıyor.</p>
-<p>Benzer bir konu üzerinde mi çalışıyorsunuz? <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> adresine yazabilir ya da <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>'den ulaşabilirsiniz.</p>
+<p>Sorularınız için <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> adresine yazabilir ya da <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>'den ulaşabilirsiniz.</p>
 <p class="note">Uğur Akoğlu, PLM Çözümleri Mühendisi tarafından yazıldı. Bunlar kendi görüş ve notlarımdır; işverenimin açıklamaları değildir.</p>
 </main>
 </body>

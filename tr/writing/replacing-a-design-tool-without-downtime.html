@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#161513">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vesys'ten Capital Essentials'a kesintisiz geçiş | Uğur Akoğlu</title>
-<meta name="description" content="Bir elektrik tasarım uygulamasını Vesys'ten Capital Essentials'a, aynı veritabanı ve kullanıcılarla, test projeleri, key user onayı ve rollback planıyla nasıl yükselttik; insanlar bir sonraki iş gününde kesintisiz devam etti.">
+<meta name="description" content="Vesys'ten Capital Essentials'a geçişin adımları: test geçişi, istemci hazırlığı, key user onayı, bir gecede canlıya geçiş ve rollback planı.">
 <link rel="canonical" href="https://ugurakoglu.com/tr/writing/replacing-a-design-tool-without-downtime.html">
 <link rel="alternate" hreflang="en" href="https://ugurakoglu.com/writing/replacing-a-design-tool-without-downtime.html">
 <link rel="alternate" hreflang="tr" href="https://ugurakoglu.com/tr/writing/replacing-a-design-tool-without-downtime.html">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://ugurakoglu.com/tr/writing/replacing-a-design-tool-without-downtime.html">
 <meta property="og:title" content="Vesys'ten Capital Essentials'a kesintisiz geçiş">
-<meta property="og:description" content="Bir elektrik tasarım uygulamasını Vesys'ten Capital Essentials'a, aynı veritabanı ve kullanıcılarla, test projeleri, key user onayı ve rollback planıyla nasıl yükselttik; insanlar bir sonraki iş gününde kesintisiz devam etti.">
+<meta property="og:description" content="Vesys'ten Capital Essentials'a geçişin adımları: test geçişi, istemci hazırlığı, key user onayı, bir gecede canlıya geçiş ve rollback planı.">
 <meta property="og:image" content="https://ugurakoglu.com/og-replacing-a-design-tool-without-downtime.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -50,21 +50,21 @@ footer{border-top:1px solid #3C3934}
 <main>
 <p class="meta">Şubat 2024</p>
 <h1>Vesys'ten Capital Essentials'a kesintisiz geçiş</h1>
-<p>Elektrik tasarım kullanıcılarımızı Vesys'ten Capital Essentials'a taşıdık. Amaç, veritabanındaki her tabloyu ve her kullanıcıyı olduğu gibi korumak ve insanların bir sonraki iş gününde hiçbir şey olmamış gibi çalışmaya devam etmesini sağlamaktı. İzlediğimiz adımlar şöyle. Proje 1 Aralık 2023'te başladı, go-live 23 Şubat 2024 akşamı yapıldı.</p>
-<h2>1. Kullanıcısız, gerçekçi verilerle test etmek</h2>
-<p>Canlı sistemde herhangi bir değişiklik yapmadan önce geçiş, kullanıcısız bir ortamda, test projeleri, test verileri ve test kullanıcılarıyla prova edildi. Teknik sorunlar burada bulunur ve çözülür. Test ortamındaki migration ve yükseltme 29 Ocak 2024'te tamamlandı.</p>
-<h2>2. İstemcileri ve dokümanları erken hazırlamak</h2>
-<p>İstemci kurulum dosyaları ve talimatlar, geçiş tarihinden önce hazırlandı ve kurulumları yapan ekiple paylaşıldı. Böylece yeni istemciler o gün zaten yerindeydi ve kimse yazılım beklemedi.</p>
-<h2>3. Bir key user test eder ve yazılı onay verir</h2>
-<p>Test ortamı için Vesys kullanıcı grubundan bir key user, yöneticisiyle anlaşarak seçildi. Key user kendi işlerini yeni sürümde yürüttü. Bir sorun olmadığına ve geçişin yapılabileceğine dair yazılı onay istedik. Günlük işi bilen birinden gelen sorunlar erkenden yakalanır ve iş birimi değişikliğe daha gerçekleşmeden onay vermiş olur.</p>
-<h2>4. Mesai sonrası yükseltme</h2>
-<p>Bu onayla birlikte, Vesys'ten Capital Essentials'a sunucu yükseltmesi 23 Şubat'ta mesai sonrası başladı ve aynı gece tamamlandı. Geride kalan Vesys bileşenleri yedeklenip başka bir yere taşındı; böylece beklenmedik bir durum çıkarsa rollback mümkün kaldı.</p>
-<h2>5. Bir sonraki iş günü</h2>
-<p>Kullanıcılar bir sonraki iş günü geldiğinde Vesys yerine Capital Essentials'ı açtı ve mevcut kütüphaneleri ve verileriyle projelerine devam etti. Hiçbir kesinti olmadı.</p>
-<h2>Dokümantasyon işin bir parçası</h2>
-<p>Yaptığım her işi dokümante ediyorum, bu proje de iyi bir örnek oldu. Geçişten önce kurulumu, yükseltmeyi ve ilgili diğer işleri kapsayan bir sunucu tarafı doküman ve go-live için adım adım bir kontrol listesi yazdım. O gece kendi kontrol listemi izledim: bir servisi durdur, kontrol et, bir sonraki migration adımını çalıştır, tekrar kontrol et, devam et.</p>
-<p>Test migration'ında dokümandaki adımlar zaten doğrulanmıştı; gerçek geçiş de kontrol listesini adım adım izlemekten ibaretti. Dokümanlar sonrası için de işe yarıyor: benzer bir geçiş yeniden gündeme geldiğinde, ben orada olmasam bile, insanlar bunları izleyip hangi sorunlarla karşılaştığımızı ve nasıl çözdüğümüzü görebilir.</p>
-<p>Benzer bir konu üzerinde mi çalışıyorsunuz? <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> adresine yazabilir ya da <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>'den ulaşabilirsiniz.</p>
+<p>Elektrik tasarım kullanıcılarımızı, mevcut veritabanını ve kullanıcı hesaplarını koruyarak Vesys'ten Capital Essentials'a taşıdık. Proje 1 Aralık 2023'te başladı, canlıya geçiş 23 Şubat 2024 akşamı yapıldı.</p>
+<h2>1. Test geçişi</h2>
+<p>Geçiş önce ayrı bir ortamda test projeleri, test verileri ve test kullanıcılarıyla yapıldı. Teknik sorunlar bu aşamada tespit edilip çözüldü. Test ortamındaki geçiş ve yükseltme 29 Ocak 2024'te tamamlandı.</p>
+<h2>2. İstemci kurulumları</h2>
+<p>İstemci kurulum dosyaları ve talimatları geçiş tarihinden önce hazırlanıp destek ekibiyle paylaşıldı. Yeni istemciler geçiş günü kurulu durumdaydı.</p>
+<h2>3. Key user onayı</h2>
+<p>Vesys kullanıcı grubundan bir key user, yöneticisinin onayıyla belirlendi. Key user yeni sürümde kendi günlük işlerini yaptı ve geçişin yapılabileceğini yazılı olarak onayladı.</p>
+<h2>4. Canlıya geçiş</h2>
+<p>Sunucu yükseltmesi 23 Şubat'ta mesai bitiminde başladı ve aynı gece tamamlandı. Kalan Vesys bileşenleri, gerektiğinde geri dönülebilmesi için yedeklenip başka bir konuma taşındı.</p>
+<h2>5. Ertesi iş günü</h2>
+<p>Kullanıcılar Vesys yerine Capital Essentials'ı açarak mevcut kütüphane ve verileriyle projelerine devam etti. İş kesintisi yaşanmadı.</p>
+<h2>Dokümantasyon</h2>
+<p>Geçişten önce kurulum ve yükseltme adımlarını içeren bir sunucu dokümanı ve canlıya geçiş için bir kontrol listesi hazırladım. Geçiş sırasında bu listeyi izledim ve her servisi kontrol ettikten sonra bir sonraki adıma geçtim. Adımlar test geçişinde doğrulanmıştı.</p>
+<p>Dokümanlarda karşılaşılan sorunlar ve çözümleri de yer alıyor. Ekip benzer geçişlerde bunları kullanabilir.</p>
+<p>Sorularınız için <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> adresine yazabilir ya da <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>'den ulaşabilirsiniz.</p>
 <p class="note">Uğur Akoğlu, PLM Çözümleri Mühendisi tarafından yazıldı. Bunlar kendi görüş ve notlarımdır; işverenimin açıklamaları değildir.</p>
 </main>
 </body>

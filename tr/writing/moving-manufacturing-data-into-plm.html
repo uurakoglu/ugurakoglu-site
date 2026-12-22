@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#161513">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Üretim verisinin Excel'den PLM sistemine taşınması | Uğur Akoğlu</title>
-<meta name="description" content="Bir tesis üretim tarafı verisini Excel dosyalarından PLM platformu içindeki DELMIA'ya taşıdığında ve SAP'ye otomatik aktarım kurduğunda neler değişti, ve insanları bu değişime hazırlamak için neler gerektiği.">
+<meta name="description" content="Üretim verilerinin Excel dosyalarından PLM platformundaki DELMIA'ya taşınması, değişiklik takibi ve SAP'ye otomatik veri aktarımı.">
 <link rel="canonical" href="https://ugurakoglu.com/tr/writing/moving-manufacturing-data-into-plm.html">
 <link rel="alternate" hreflang="en" href="https://ugurakoglu.com/writing/moving-manufacturing-data-into-plm.html">
 <link rel="alternate" hreflang="tr" href="https://ugurakoglu.com/tr/writing/moving-manufacturing-data-into-plm.html">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://ugurakoglu.com/tr/writing/moving-manufacturing-data-into-plm.html">
 <meta property="og:title" content="Üretim verisinin Excel'den PLM sistemine taşınması">
-<meta property="og:description" content="Bir tesis üretim tarafı verisini Excel dosyalarından PLM platformu içindeki DELMIA'ya taşıdığında ve SAP'ye otomatik aktarım kurduğunda neler değişti, ve insanları bu değişime hazırlamak için neler gerektiği.">
+<meta property="og:description" content="Üretim verilerinin Excel dosyalarından PLM platformundaki DELMIA'ya taşınması, değişiklik takibi ve SAP'ye otomatik veri aktarımı.">
 <meta property="og:image" content="https://ugurakoglu.com/og-moving-manufacturing-data-into-plm.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -50,21 +50,21 @@ footer{border-top:1px solid #3C3934}
 <main>
 <p class="meta">Mayıs 2024</p>
 <h1>Üretim verisinin Excel'den PLM sistemine taşınması</h1>
-<p>Uzun süre, PLM sürecimiz tasarım yayınlandığında bitiyordu. Sonrasında olan her şey, yani verinin üretim tarafı, Excel dosyalarıyla yönetiliyordu. Ocak 2023 ile 2024 ilkbaharı arasında bu kısmı, mühendislerin zaten kullandığı PLM platformuna, DELMIA modülüyle taşıdık.</p>
-<h2>Eskiden nasıl yapılıyordu</h2>
-<p>Tasarım, analiz, konfigürasyon ve proje mühendisleri zaten PLM içinde çalışıyordu. Tasarım bittiğinde üretim verisi Excel'e geçiyordu. Excel esnektir, çünkü herkes istediği anda istediğini düzenleyebilir; ama kimin neyi ne zaman değiştirdiğini kaydetmez. Değişmiş bir dosya SAP'ye akmışsa, değişiklik nereden geldiğine dair bir kayıt olmadan orada kalırdı.</p>
-<h2>Şimdi nasıl çalışıyor</h2>
+<p>2023'e kadar PLM sürecimiz tasarımın tamamlanmasıyla bitiyor, üretim verileri Excel dosyalarında yönetiliyordu. Ocak 2023 ile 2024 ilkbaharı arasında bu verileri, mühendislik ekiplerinin kullandığı PLM platformundaki DELMIA'ya taşıdık.</p>
+<h2>Önceki süreç</h2>
+<p>Tasarım, analiz, konfigürasyon ve proje mühendisleri PLM üzerinde çalışıyordu. Tasarım tamamlandıktan sonra üretim verileri Excel'de tutuluyor, değişiklikler kullanıcı ve tarih bilgisiyle kaydedilmiyordu. Değiştirilmiş bir dosya SAP'ye aktarıldığında değişikliğin kaynağı izlenemiyordu.</p>
+<h2>Mevcut süreç</h2>
 <ul>
-<li><strong>İzlenebilirlik ve yetkiler.</strong> Her değişiklik kaydedilir, her kişinin tanımlı bir rolü vardır.</li>
-<li><strong>Herkes için tek canlı sürüm.</strong> İnsanlar en güncel veriyi ve geçmişini görür; üretim tarafı da tasarım verisini değiştikçe görebilir.</li>
-<li><strong>SAP'ye otomatik aktarım.</strong> Veri elle yeniden girilmeden ya da kopyalanmadan, bir entegrasyonla PLM'den SAP'ye gider. PLM ile SAP her zaman aynı veriyi gösterir.</li>
-<li><strong>Excel artık yalnızca bir rapor.</strong> PLM içindeki takip raporlarında duruyor, ama artık kimse veriyi onda yönetmiyor.</li>
+<li>Değişiklikler PLM'de kayıt altına alınıyor, erişim yetkileri role göre tanımlanıyor.</li>
+<li>Bütün ekipler güncel sürüm üzerinde çalışıyor ve geçmişi görebiliyor. Üretim ekibi tasarım değişikliklerini de takip edebiliyor.</li>
+<li>Veriler PLM'den SAP'ye elle giriş yapılmadan, entegrasyon üzerinden aktarılıyor.</li>
+<li>Excel yalnızca PLM'den alınan takip raporlarında kullanılıyor.</li>
 </ul>
-<h2>Yayınlanmış veriyi bilinçli olarak değiştirmek</h2>
-<p>Yeni düzende yayınlanmış veri doğrudan düzenlenemiyor. Değişiklik gerekiyorsa iki yol var: doğru yol olan normal bir revizyon ya da ticket sistemimiz üzerinden bir talep. Bu talep yönetim onayından geçer ve PLM yönetici yetkisine sahip Mühendislik IT ekibine ulaşır. Değişikliği biz yaparız ve ilgili SAP sahiplerini de bilgilendiririz; böylece iki sistem birbiriyle uyumlu kalır.</p>
-<h2>Kullanıcıları sürece hazırlamak</h2>
-<p>Teknik taraf iyi tanımlıydı. Çabanın çoğu eğitim ve iletişime gitti, çünkü Excel'den PLM'e geçmek, her şeyi her an değiştirebilme özgürlüğünden vazgeçip her şeyin izlendiği ve yetkilerin açık olduğu bir sisteme girmek demek. Bunu ve karşılığında ne kazanıldığını anlatmak işin ana kısmıydı.</p>
-<p>Benzer bir konu üzerinde mi çalışıyorsunuz? <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> adresine yazabilir ya da <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>'den ulaşabilirsiniz.</p>
+<h2>Değişiklik talepleri</h2>
+<p>Değişiklikler normalde yeni revizyonla yapılıyor. Doğrudan düzeltme gerektiğinde ticket sistemi üzerinden talep açılıyor. Yönetim onayından sonra Mühendislik IT ekibi düzeltmeyi admin yetkisiyle yapıyor ve iki sistemin uyumlu kalması için SAP sorumlularını bilgilendiriyor.</p>
+<h2>Eğitim ve geçiş</h2>
+<p>Eğitim ve iletişim, teknik çalışmadan daha fazla zaman aldı. Kullanıcılar Excel'de her veriyi istedikleri zaman değiştirebiliyordu. PLM'de ise değişiklikler kaydediliyor ve yetkilerle sınırlanıyor. Eğitimlerin önemli bir bölümünde bu kuralların gerekçesini ve kullanıcıya sağladığı faydayı anlattık.</p>
+<p>Sorularınız için <a href="mailto:ugur@ugurakoglu.com">ugur@ugurakoglu.com</a> adresine yazabilir ya da <a href="https://www.linkedin.com/in/ugurakoglu/">LinkedIn</a>'den ulaşabilirsiniz.</p>
 <p class="note">Uğur Akoğlu, PLM Çözümleri Mühendisi tarafından yazıldı. Bunlar kendi görüş ve notlarımdır; işverenimin açıklamaları değildir.</p>
 </main>
 </body>
