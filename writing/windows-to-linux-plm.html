@@ -5,16 +5,16 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#161513">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The effect of moving PLM servers from Windows to Linux on performance and cost | Uğur Akoğlu</title>
-<meta name="description" content="Findings from my M.Sc. thesis on moving a 500-user 3DEXPERIENCE platform's application layer from Windows to Linux: speed, database load and licence cost.">
+<title>What a PLM upgrade and a move from Windows to Linux changed in performance and cost | Uğur Akoğlu</title>
+<meta name="description" content="Findings from my M.Sc. thesis on upgrading a 500-user 3DEXPERIENCE platform and moving its application layer from Windows to Linux: speed, database load and licence cost.">
 <link rel="canonical" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="en" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="tr" href="https://ugurakoglu.com/tr/writing/windows-to-linux-plm.html">
 <link rel="alternate" hreflang="x-default" href="https://ugurakoglu.com/writing/windows-to-linux-plm.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="The effect of moving PLM servers from Windows to Linux on performance and cost">
-<meta property="og:description" content="Findings from my M.Sc. thesis on moving a 500-user 3DEXPERIENCE platform's application layer from Windows to Linux: speed, database load and licence cost.">
-<meta property="og:image" content="https://ugurakoglu.com/og-windows-to-linux-plm.png">
+<meta property="og:title" content="What a PLM upgrade and a move from Windows to Linux changed in performance and cost">
+<meta property="og:description" content="Findings from my M.Sc. thesis on upgrading a 500-user 3DEXPERIENCE platform and moving its application layer from Windows to Linux: speed, database load and licence cost.">
+<meta property="og:image" content="https://ugurakoglu.com/og-windows-to-linux-plm.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -57,12 +57,12 @@ location.replace('/tr'+(p==='/'?'/':p)+location.search+location.hash);
 <header><div class="bar"><a class="brand" href="../">UĞUR AKOĞLU</a><a class="back" href="../#writing">&larr; All writing</a><a class="back" href="../tr/writing/windows-to-linux-plm.html" hreflang="tr" lang="tr" onclick="try{localStorage.setItem('lang','tr')}catch(e){}">TR</a></div></header>
 <main>
 <p class="meta">September 2025</p>
-<h1>The effect of moving PLM servers from Windows to Linux on performance and cost</h1>
+<h1>What a PLM upgrade and a move from Windows to Linux changed in performance and cost</h1>
 <p>My M.Sc. thesis at Ege University asked a practical question: if a PLM platform's application and document servers move from Windows to Linux, and the database stays where it is, what does that change for the people using it? The case was a 500-user 3DEXPERIENCE environment moving from R2021x on Windows to R2024x on Linux.</p>
 <h2>Why this question</h2>
 <p>PLM platforms have traditionally been built on Windows servers. That choice brings licence cost, a heavier maintenance load and security questions, but moving away from it is risky because every PLM product has its own platform dependencies. The thesis walks through those dependencies first, then through migration models, tools, risks and cost, before testing the result on a live system.</p>
 <h2>What I measured</h2>
-<p>All measurements were taken in the busiest weekday window, with the same hardware and the database server left on Windows in both setups, so the only real change was the application layer.</p>
+<p>All measurements were taken in the busiest weekday window, with the same hardware and the database server left on Windows in both setups. The application layer changed in two ways at once, though: the software went from R2021x to R2024x and the operating system from Windows to Linux. The results below show the combined effect; the measurements don't separate how much came from each.</p>
 <ul>
 <li><strong>Opening a reference vehicle assembly of about 10,000 items:</strong> an average of 1,050 seconds on R2021x on Windows, 540 seconds on R2024x on Linux.</li>
 <li><strong>Saving after a design change:</strong> 32 seconds before, 13 seconds after.</li>
